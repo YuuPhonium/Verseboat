@@ -1,0 +1,10 @@
+{
+  "threads": 4,
+  "torch": "2.8.0+cpu",
+  "batch": 12,
+  "steps": 28,
+  "full_ms": 2120.499100012239,
+  "cached_ms": 303.9809000038076,
+  "max_abs_delta": 1.0967254638671875e-05,
+  "runs_per_mode": 6
+}

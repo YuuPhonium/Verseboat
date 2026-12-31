@@ -1,0 +1,224 @@
+[
+  {
+    "request": {
+      "title": "江南春雨",
+      "keywords": "烟雨 归舟",
+      "width": 7,
+      "lines": 4,
+      "acrostic": "",
+      "temperature": 0.82,
+      "top_p": 0.92,
+      "top_k": 80,
+      "seed": 89,
+      "candidates": 12,
+      "rhyme": true,
+      "weave": false
+    },
+    "response": {
+      "title": "江南春雨",
+      "lines": [
+        "江南烟雨已昏黄，",
+        "系缆归舟思渺茫。",
+        "杜宇不知何处去，",
+        "一声清泪落垂杨。"
+      ],
+      "hits": [
+        "烟雨",
+        "归舟"
+      ],
+      "rhyme_chars": "茫杨",
+      "seed": 89
+    },
+    "exact_train_match": false
+  },
+  {
+    "request": {
+      "title": "秋江晚渡",
+      "keywords": "孤舟 明月",
+      "width": 5,
+      "lines": 4,
+      "acrostic": "",
+      "temperature": 0.82,
+      "top_p": 0.92,
+      "top_k": 80,
+      "seed": 42,
+      "candidates": 12,
+      "rhyme": true,
+      "weave": false
+    },
+    "response": {
+      "title": "秋江晚渡",
+      "lines": [
+        "孤舟泊寒水，",
+        "明月照秋江。",
+        "何处吹芦苇，",
+        "萧萧霜露凉。"
+      ],
+      "hits": [
+        "孤舟",
+        "明月"
+      ],
+      "rhyme_chars": "江凉",
+      "seed": 42
+    },
+    "exact_train_match": false
+  },
+  {
+    "request": {
+      "title": "春江花月",
+      "keywords": "",
+      "width": 7,
+      "lines": 4,
+      "acrostic": "春江花月",
+      "temperature": 0.82,
+      "top_p": 0.92,
+      "top_k": 80,
+      "seed": 123,
+      "candidates": 12,
+      "rhyme": true,
+      "weave": false
+    },
+    "response": {
+      "title": "春江花月",
+      "lines": [
+        "春江流水落花前，",
+        "江上游人忆去年。",
+        "花下樽前莫惆怅，",
+        "月明风急柳绵绵。"
+      ],
+      "hits": [],
+      "rhyme_chars": "年绵",
+      "seed": 123
+    },
+    "exact_train_match": false
+  },
+  {
+    "request": {
+      "title": "夜泊",
+      "keywords": "孤舟 明月",
+      "width": 7,
+      "lines": 4,
+      "acrostic": "",
+      "temperature": 0.82,
+      "top_p": 0.92,
+      "top_k": 80,
+      "seed": 123,
+      "candidates": 12,
+      "rhyme": true,
+      "weave": true
+    },
+    "response": {
+      "title": "夜泊",
+      "lines": [
+        "夜泊孤舟一叶轻，",
+        "碧天明月满江城。",
+        "渔人不解相思语，",
+        "正听芦花暗雪声。"
+      ],
+      "hits": [
+        "孤舟",
+        "明月"
+      ],
+      "rhyme_chars": "城声",
+      "seed": 123
+    },
+    "exact_train_match": false
+  },
+  {
+    "request": {
+      "title": "山中听雨",
+      "keywords": "竹林 山窗",
+      "width": 5,
+      "lines": 8,
+      "acrostic": "",
+      "temperature": 0.82,
+      "top_p": 0.92,
+      "top_k": 80,
+      "seed": 17,
+      "candidates": 12,
+      "rhyme": true,
+      "weave": false
+    },
+    "response": {
+      "title": "山中听雨",
+      "lines": [
+        "竹林深处雨，",
+        "山窗暗疎钟。",
+        "客梦听啼鸟，",
+        "幽情寄远峰。",
+        "云迷岩下石，",
+        "风急竹间松。",
+        "闲坐吟诗久，",
+        "秋声入夜蛩。"
+      ],
+      "hits": [
+        "竹林",
+        "山窗"
+      ],
+      "rhyme_chars": "钟峰松蛩",
+      "seed": 17
+    },
+    "exact_train_match": false
+  },
+  {
+    "request": {
+      "title": "宇治川",
+      "keywords": "晚风 流水",
+      "width": 7,
+      "lines": 4,
+      "acrostic": "",
+      "temperature": 0.82,
+      "top_p": 0.92,
+      "top_k": 80,
+      "seed": 42,
+      "candidates": 12,
+      "rhyme": true,
+      "weave": false
+    },
+    "response": {
+      "title": "宇治川",
+      "lines": [
+        "晚风吹雨出山来，",
+        "流水声中过钓台。",
+        "欲问生涯在何处，",
+        "秋光无限逐云开。"
+      ],
+      "hits": [
+        "晚风",
+        "流水"
+      ],
+      "rhyme_chars": "台开",
+      "seed": 42
+    },
+    "exact_train_match": false
+  },
+  {
+    "request": {
+      "title": "",
+      "keywords": "",
+      "width": 5,
+      "lines": 4,
+      "acrostic": "",
+      "temperature": 0.82,
+      "top_p": 0.92,
+      "top_k": 80,
+      "seed": 17,
+      "candidates": 12,
+      "rhyme": true,
+      "weave": false
+    },
+    "response": {
+      "title": "无题",
+      "lines": [
+        "秋水清如洗，",
+        "青山翠欲流。",
+        "年年湖上客，",
+        "不是为人留。"
+      ],
+      "hits": [],
+      "rhyme_chars": "流留",
+      "seed": 17
+    },
+    "exact_train_match": false
+  }
+]

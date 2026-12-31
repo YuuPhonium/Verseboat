@@ -1,0 +1,29 @@
+{
+  "raw": 311855,
+  "unique": 221515,
+  "forms": {
+    "<7x4>": 81128,
+    "<7x8>": 65306,
+    "<5x4>": 16603,
+    "<5x8>": 58478
+  },
+  "vocab": 6144,
+  "train": {
+    "poems": 212516,
+    "chars": 8251832,
+    "unk": 9314,
+    "sha256": "738be934bd178a18a5be0f3b5864dd11de822a2216c48ce788fdeebed4f1d248"
+  },
+  "valid": {
+    "poems": 4527,
+    "chars": 175128,
+    "unk": 222,
+    "sha256": "fcf70ae9b0e41bf842fb40bb77aaec0a7ea1249aacc65ddb190280a77e50b3e6"
+  },
+  "test": {
+    "poems": 4472,
+    "chars": 172940,
+    "unk": 236,
+    "sha256": "e63c991ef3e0c8a619aa0caec56b3fd8034e98bc18ebcb321e4a8886e598dac4"
+  }
+}
