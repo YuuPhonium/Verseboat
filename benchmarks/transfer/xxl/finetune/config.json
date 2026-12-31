@@ -1,0 +1,22 @@
+{
+  "stage": "finetune",
+  "config": {
+    "vocab_size": 6144,
+    "dim": 896,
+    "heads": 14,
+    "layers": 16,
+    "dropout": 0.12
+  },
+  "parameters": 161624960,
+  "world_size": 2,
+  "accelerator": "NVIDIA A800-SXM4-80GB",
+  "torch": "2.14.1+cu130",
+  "batch": 512,
+  "seed": 42,
+  "lr": 0.000257,
+  "epochs": 12,
+  "steps_per_epoch": 415,
+  "patience": 3,
+  "limit": null,
+  "precision": "bf16"
+}

@@ -33,13 +33,15 @@ SIZES = {
 }
 
 
-def model_path(size):
+def model_path(size, *, transfer=False):
     if size not in SIZES:
         raise ValueError("Unknown model size")
+    if transfer:
+        return Path("models") / f"verseboat-{size}-ft.npz"
     suffix = "" if size == "base" else "-" + size
     return Path("models") / f"verseboat{suffix}-v1.npz"
 
 
-def available(directory=Path("models")):
-    paths = {name: directory / model_path(name).name for name in SIZES}
+def available(directory=Path("models"), *, transfer=False):
+    paths = {name: directory / model_path(name, transfer=transfer).name for name in SIZES}
     return {name: path for name, path in paths.items() if path.is_file()}

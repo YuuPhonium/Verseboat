@@ -1,0 +1,52 @@
+{
+  "model": "Qwen/Qwen3.5-0.8B-Base",
+  "revision": "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68",
+  "pre_valid": {
+    "rows": 3176,
+    "chars": 206872,
+    "targets": 190758,
+    "known_rows": 3176,
+    "max_length": 88,
+    "sha256": "7859cae0d6e34a98d272a3396691ad7ca095020ca6c9b058b10f5e60aa314806"
+  },
+  "pre_train": {
+    "rows": 364888,
+    "chars": 24409370,
+    "targets": 22556433,
+    "known_rows": 364888,
+    "max_length": 103,
+    "sha256": "667e304cce965112f49c061b0dba77ede5df93dcde3aa72b6bce36fb2eba8f8e"
+  },
+  "verse_train": {
+    "rows": 212516,
+    "chars": 8251832,
+    "targets": 7851349,
+    "known_rows": 203393,
+    "max_length": 92,
+    "sha256": "572892028c08c5f14ed5a471beeb33926aa2fac3c2275222eeb4abc8c1c187be"
+  },
+  "verse_valid": {
+    "rows": 4527,
+    "chars": 175128,
+    "targets": 162026,
+    "known_rows": 4311,
+    "max_length": 86,
+    "sha256": "e1d756df501824caee022460b1d68415e40477e51002a61ef4501098aae0ee70"
+  },
+  "verse_test": {
+    "rows": 4472,
+    "chars": 172940,
+    "targets": 160326,
+    "known_rows": 4246,
+    "max_length": 85,
+    "sha256": "a658dc7e84ff1369827609cc91324b0cd845414193eb4019df63bcc55506fb16"
+  },
+  "no_title": {
+    "rows": 4472,
+    "chars": 172940,
+    "targets": 160326,
+    "known_rows": 4246,
+    "max_length": 74,
+    "sha256": "3ba608933cf2d08f3267f07e597ed6f7c29a2b7c614b4ac90e030fa8cdc86a91"
+  }
+}

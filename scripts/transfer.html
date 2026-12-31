@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>诗舟 · 经史入诗</title>
+<style>
+:root{--ink:#163d39;--text:#355351;--paper:#f7f4ea;--rule:#dcd9c9;--accent:#ad5234;--jade:#087866}
+*{box-sizing:border-box}body{margin:0;color:var(--text);background:var(--paper);font:15px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1080px,92vw);margin:auto;padding:36px 0 65px}
+header{position:relative;padding:32px 0 26px;overflow:hidden;border-bottom:1px solid var(--ink)}
+nav,.flex{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+nav{letter-spacing:.1em;font-size:13px}
+nav b{font-weight:500} a{color:var(--jade);text-decoration:none}a:hover{text-decoration:underline}
+h1,h2,h3,.poem{font-family:"Noto Serif CJK SC","Songti SC",SimSun,serif;color:var(--ink)}
+h1{font-size:clamp(42px,6.2vw,68px);font-weight:500;letter-spacing:.12em;line-height:1.3;margin:12px 0 18px}
+h1 em{color:var(--accent);font-style:normal}h2{font-size:clamp(23px,3vw,28px);font-weight:600;margin:0;letter-spacing:.07em}
+h3{font-size:21px;margin:0 0 10px}p{margin:10px 0}header p{max-width:59%;font-size:16px}
+header svg{width:38%;position:absolute;right:0;top:0;bottom:0;margin:auto;z-index:-1}
+section{margin:36px 0;padding-bottom:30px;border-bottom:1px solid var(--rule)}
+.note,small{font-size:13px;color:#546d68}
+.num{color:var(--accent);font:italic 17px Georgia,serif;margin-right:12px}
+.verses,.stats{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:15px 0}
+article{background:#fffdf6;border:1px solid var(--rule);border-radius:12px;padding:22px 25px;min-width:0}
+.stats article b{display:block;color:var(--ink);font-size:28px;line-height:1.5}
+.stats article{padding:14px 20px}.plot{overflow-x:auto;margin:20px 0 12px;border:1px solid var(--rule);border-radius:14px;background:#f9f7ef}
+.plot svg{width:100%;height:auto;display:block;min-width:680px}
+.scroll{overflow:auto}table{border-collapse:collapse;text-align:right;white-space:nowrap;width:100%;font-size:14px}
+td,th{padding:10px 13px;border-bottom:1px solid var(--rule)}th{font-size:13px;font-weight:500;color:#516762}
+td:first-child,th:first-child{text-align:left;padding-left:5px}
+tbody tr:hover{background:#fffdf6}tr.best{background:#e4efe6}tr.best td:first-child{box-shadow:inset 3px 0 #387962;padding-left:11px}
+.good{color:var(--jade)}.worse{color:var(--accent)}
+select,button{font:inherit;background:#fffdf6;color:var(--ink);border:1px solid #c3cabc;border-radius:7px;padding:5px 12px;cursor:pointer}
+select:focus-visible,button:focus-visible{outline:2px solid var(--jade);outline-offset:3px}
+button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+#sizes{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}
+#compare .poem{font-size:clamp(20px,2.2vw,26px);line-height:2;letter-spacing:.1em;text-align:center;margin:15px 0;white-space:pre-line}
+article b.good{font-weight:600}.caption{font-size:13px}.imprint{padding:4px 11px;border:1px solid #c37a5d;color:var(--accent);border-radius:4px}
+#curve{width:100%;height:auto;display:block;max-width:830px;margin:12px auto}
+details summary{cursor:pointer;color:var(--jade);margin-top:14px}
+#qw-text p{font:19px/2 SimSun,serif;color:var(--ink);overflow-wrap:anywhere}
+footer{font-size:13px;line-height:1.85}
+@media(max-width:680px){main{padding:22px 0}.verses{grid-template-columns:1fr}article{padding:17px}.stats article b{font-size:20px}
+.stats article{padding:13px}.stats{gap:8px}header p{max-width:100%}header svg{width:53%;opacity:.42;top:-50px}
+h1{letter-spacing:.04em}th,td{padding:8px}section{margin:24px 0}.plot{margin-top:15px}.stats small{font-size:12px}}
+</style>
+<main>
+<nav><b>诗 舟　 /　VERSEBOAT</b><div><a href="#scales">指标</a>　<a href="#compare">读诗</a>　<a href="#qwen">Qwen</a></div></nav>
+<header>
+<svg viewBox="0 0 400 220" aria-hidden="true">
+<circle cx="291" cy="76" r="43" fill="#e6ad85"/><path fill="#d3e2d7" d="M20 159Q103 64 134 96T219 91T325 103T400 109V166Z"/>
+<path fill="#92b0a2" d="M111 163L211 120L256 133Q310 91 335 96L400 57V160Z"/>
+<path fill="#4b786f" d="M213 162Q286 131 325 131L400 104V162Z"/>
+<path fill="none" stroke="#95aea2" d="M33 164H400M52 175H177M278 174H377M149 197H298M63 208H209"/>
+<path fill="#163d39" d="M151 175Q188 187 253 174L235 187H169Z"/>
+<path fill="#b95d3d" d="M201 112Q174 136 169 167H201Z"/><path d="M201 106V181M203 128L225 167H204" stroke="#163d39" fill="#bccebd" stroke-width="2"/>
+<path stroke="#315851" fill="none" stroke-width="2" d="M98 43Q110 43 116 50Q119 42 130 39M146 56Q152 57 155 61Q159 56 166 55"/>
+</svg>
+<small>古汉语预训练与诗歌微调　·　两张 A800</small>
+<h1>经史<em>入</em>诗</h1>
+<p id="lead"></p>
+</header>
+<div class="stats"><article><small>古文预训练集</small><b id="pt"></b>按作品分窗，保留独立验证集</article><article><small>诗歌微调集</small><b>212,516 首</b>同一份唐宋五言、七言绝句与律诗</article></div>
+<section id="scales">
+<h2><span class="num">01</span>同一批诗，不同的起点</h2>
+<p>测试集共 4,472 首，172,940 个正文汉字。给定诗体和标题，逐字预测。困惑度越低，模型给实际下一字分配的概率整体越高。</p>
+<div class="plot"><!--PLOT--></div>
+<div class="scroll"><table>
+<thead><tr><th>参数量</th><th>旧版</th><th>预训练后</th><th>相对变化</th><th>去掉标题</th><th>最优轮 / 实际轮</th><th>同配置从零训练</th></tr></thead>
+<tbody id="summary"></tbody></table></div>
+<p class="note" id="control"></p>
+<details><summary>抽样误差和比较范围</summary>
+<p>按模型可见的诗题分组，对同一批诗配对重采样 2,000 次。下表为测试困惑度相对旧版的变化区间。区间仅反映测试诗的抽样差异，每档只训练了一个随机种子。</p>
+<div class="scroll"><table><thead><tr><th>参数量</th><th>相对旧版的 95% 区间</th><th>相对同配置对照的 95% 区间</th></tr></thead><tbody id="bounds"></tbody></table></div>
+<p>训练时按验证集选权重。按旧版分组规则去重，预训练跳过原诗集的整篇匹配项，再排除与验证或测试诗连续重合 10 个字符的文档。短片段、异文和改写仍可能出现。困惑度无法直接衡量意境、押韵和新颖性。</p>
+</details>
+</section>
+<section id="compare">
+<div class="flex"><h2><span class="num">02</span>同题对读</h2><label>诗题　<select id="case"></select></label></div>
+<div id="sizes" role="group" aria-label="选择模型大小"></div>
+<div class="caption" id="request"></div>
+<div id="poems" class="verses" aria-live="polite"></div>
+<p id="memorized" class="note"></p>
+<details open><summary>查看所选模型的微调曲线</summary><div id="line"></div><p class="note" id="overfit"></p></details>
+</section>
+<section id="qwen">
+<h2><span class="num">03</span>Qwen3.5-0.8B-Base</h2>
+<p id="basis"></p>
+<div class="scroll"><table><thead><tr><th>阶段</th><th>全部测试诗</th><th>共同词表子集</th><th>不给标题</th></tr></thead><tbody id="qtable"></tbody></table></div>
+<p id="qw-note" class="note"></p>
+<details><summary>查看 Qwen 单次贪心生成原文</summary><p class="note">只按所选诗体断行。没有添加标点或修改用字。</p><div id="qw-text" class="verses"></div></details>
+</section>
+<footer><b>复现实验</b>　<a href="https://github.com/YuuPhonium/Verseboat/blob/main/docs/transfer.md">训练与评估</a>　·　<a href="https://github.com/YuuPhonium/Verseboat/releases/tag/v1.1.0">下载模型</a><br>
+语料来自 <a href="https://github.com/chinese-poetry/chinese-poetry">chinese-poetry</a> 和 <a href="https://github.com/gujilab/chinese-classical-corpus">gujilab</a>。本页的图表、模型数据与诗作均已内嵌，离线可读。</footer>
+</main>
+<script type="application/json" id="report">__RESULTS__</script>
+<script>
+const $=id=>document.getElementById(id), data=JSON.parse($('report').textContent);
+const fmt=(n,d=2)=>Number(n).toFixed(d), pct=n=>(n>0?'+':'')+fmt(n)+'%',esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const best=data.rows.reduce((u,v)=>v.finetune.val_ppl<u.finetune.val_ppl?v:u);
+let selected=best;
+const band=i=>i?i.ci95_pct.map(pct).join(' 至 '):'—';
+$('pt').textContent=data.data.train.chars.toLocaleString('en-US')+' 字';
+const improved=data.rows.filter(r=>r.change<0).length;
+$('lead').textContent=`${data.rows.length} 档模型中，${improved} 档的测试困惑度低于旧版。按验证集选择的 ${best.label} 在测试集上从 ${fmt(best.baseline)} 变为 ${fmt(best.finetune.test)}，相对变化 ${pct(best.change)}。`;
+$('summary').innerHTML=data.rows.map(r=>`<tr class="${r===best?'best':''}"><td>${r.label}</td><td>${fmt(r.baseline)}</td><td><b>${fmt(r.finetune.test)}</b></td><td class="${r.change<0?'good':'worse'}">${pct(r.change)}</td><td>${fmt(r.finetune.no_title)}</td><td>${r.finetune.best} / ${r.finetune.epochs}</td><td>${r.scratch?fmt(r.scratch.test):'—'}</td></tr>`).join('');
+$('bounds').innerHTML=data.rows.map(r=>`<tr><td>${r.label}</td><td>${band(r.paired?.vs.v1)}</td><td>${band(r.paired?.vs.scratch)}</td></tr>`).join('');
+$('control').textContent='旧版最多训练 20 轮。本轮预训练 4 轮，再用一半的峰值学习率微调最多 12 轮。绿色行按验证集选择。另跑了两个学习率和轮数上限一致的对照，'+data.rows.filter(r=>r.scratch).map(r=>r.label+' 迁移后相对该对照变化 '+pct(100*(r.finetune.test/r.scratch.test-1))).join('，')+'。';
+data.examples[best.size].after.forEach(({request:r},i)=>$('case').add(new Option(r.title,i)));
+const buttons=data.rows.map(row=>{const b=document.createElement('button');b.textContent=row.label;b.onclick=()=>{selected=row;draw()};$('sizes').append(b);return b});
+function draw(){
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',data.rows[i]===selected));
+ const pair=data.examples[selected.size],k=Number($('case').value),r=pair.after[k].request;
+ $('request').textContent=[(r.width===5?'五言':'七言')+(r.lines===4?'绝句':'律诗'),r.keywords?'意象　'+r.keywords:'',r.acrostic?'藏头　'+r.acrostic:'',r.weave?'强制嵌词':'',r.candidates+' 个候选','种子 '+r.seed].filter(Boolean).join('　·　');
+ $('poems').innerHTML=[pair.before[k],pair.after[k]].map(({poem:p,exact_train_match:hit},i)=>`<article><div class="flex"><small>${selected.label}　${i?'古文预训练后微调':'旧版从零训练'}</small><span class="imprint">${i?'新':'原'}</span></div><div class="poem">${esc(p.lines.join('\n'))}</div><small>${hit?'与微调训练集整首相同':'未见整首匹配'}　·　韵脚 ${esc(p.rhyme_chars||'—')}</small></article>`).join('');
+ $('memorized').textContent='以上保留固定请求的原始结果，未人工择优或润色。只检查微调训练集中的整首匹配，局部记忆和化用仍可能出现。';
+ const ft=selected.finetune,a=ft.curve,lo=Math.floor(Math.min(...a))-1,hi=Math.ceil(Math.max(...a))+1;
+ const x=i=>60+i*668/(a.length-1),y=v=>38+(hi-v)*144/(hi-lo);
+ $('line').innerHTML=`<svg id="curve" role="img" aria-label="每轮验证困惑度" viewBox="0 0 780 238"><text fill="#526761" font-size="13" x="14" y="18">${selected.label}　验证困惑度</text>
+ ${[lo,(lo+hi)/2,hi].map(n=>`<path stroke="#dbd7c8" d="M54 ${y(n)}H750"/><text x="42" y="${y(n)+5}" fill="#506761" text-anchor="end">${n}</text>`).join('')}
+ <polyline stroke="#087866" fill="none" stroke-width="3" points="${a.map((v,i)=>x(i)+','+y(v)).join(' ')}"/>
+ ${a.map((v,i)=>`<g text-anchor="middle" font-size="14" fill="${i+1===ft.best?'#ad5234':'#25504c'}"><circle cx="${x(i)}" cy="${y(v)}" r="${i+1===ft.best?6:4}"/><text x="${x(i)}" y="${y(v)-10}">${fmt(v,1)}</text><text x="${x(i)}" y="209">${i+1}</text></g>`).join('')}<text x="750" y="229" font-size="13" fill="#526761" text-anchor="end">微调轮次</text></svg>`;
+ $('overfit').textContent=`第 ${ft.best} 轮的验证困惑度最低，为 ${fmt(ft.val_ppl)}。`+(ft.best===a.length?'到训练上限时仍是本轮最优，继续训练的收益未知。':`第 ${a.length} 轮为 ${fmt(a.at(-1))}。测试使用第 ${ft.best} 轮权重。`);
+}
+$('case').onchange=draw;draw();
+if(data.qwen){
+ const q=data.qwen,n=q.finetune.test.known;
+ $('basis').textContent=`不同分词器统一换算成每个正文汉字的平均信息量（bits/字，越低越好）。共同子集包括 ${n.rows.toLocaleString('en-US')} 首标题和正文全在诗舟词表内的诗。`;
+ $('qtable').innerHTML=['original','pretrain','finetune'].map((key,i)=>`<tr><td>${['官方 Base','古文继续预训练','唐宋诗微调'][i]}</td><td>${fmt(q[key].test.all.bits_per_char,3)}</td><td>${fmt(q[key].test.known.bits_per_char,3)}</td><td>${fmt(q[key].no_title.all.bits_per_char,3)}</td></tr>`).join('') + `<tr><td>诗舟 ${best.label}</td><td>${fmt(Math.log2(best.finetune.test),3)}</td><td>${fmt(best.paired.known_bpc.finetune,3)}</td><td>${fmt(Math.log2(best.finetune.no_title),3)}</td></tr>`;
+ $('qw-note').textContent='Qwen 继承了上游预训练，可能已经见过部分测试诗。它保留了罕见字，使用文本提示。诗舟使用固定词表和诗体编码。分词方式、预训练量和解码策略均不同，此表只能比较任务表现。';
+ $('qw-text').innerHTML=data.samples.map(s=>{
+   const forms=['五言绝句','七言绝句','五言律诗','七言律诗'], width=s.form%2?7:5;
+   const body=Array.from(s.text),lines=[];
+   for(let i=0;i<body.length;i+=width)lines.push(esc(body.slice(i,i+width).join('')));
+   return `<article><div class="flex"><h3>${esc(s.title)}</h3><small>${forms[s.form]} · ${body.length} 字</small></div><p>${lines.join('<br>')}</p></article>`;
+ }).join('');
+}else $('qwen').hidden=true;
+</script>
+</html>

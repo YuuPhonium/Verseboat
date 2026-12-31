@@ -1,0 +1,163 @@
+{
+  "source": "Qwen/Qwen3.5-0.8B-Base",
+  "revision": "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68",
+  "torch": "2.14.1+cu130",
+  "transformers": "5.16.1",
+  "world_size": 2,
+  "precision": "bf16 autocast",
+  "accelerator": "NVIDIA A800-SXM4-80GB",
+  "global_batch": 192,
+  "parameters": 752393024,
+  "seed": 42,
+  "original": {
+    "valid": {
+      "all": {
+        "chars": 175128,
+        "tokens": 162026,
+        "rows": 4527,
+        "nll_per_char": 5.89834545415706,
+        "bits_per_char": 8.509513736162353
+      },
+      "known": {
+        "chars": 165832,
+        "tokens": 153059,
+        "rows": 4311,
+        "nll_per_char": 5.8746440447534445,
+        "bits_per_char": 8.475319830353676
+      }
+    },
+    "test": {
+      "all": {
+        "chars": 172940,
+        "tokens": 160326,
+        "rows": 4472,
+        "nll_per_char": 5.907248360316326,
+        "bits_per_char": 8.522357914727824
+      },
+      "known": {
+        "chars": 163620,
+        "tokens": 151273,
+        "rows": 4246,
+        "nll_per_char": 5.8826371030081255,
+        "bits_per_char": 8.48685137585924
+      }
+    },
+    "no_title": {
+      "all": {
+        "chars": 172940,
+        "tokens": 160326,
+        "rows": 4472,
+        "nll_per_char": 6.077569579681082,
+        "bits_per_char": 8.768079493263519
+      },
+      "known": {
+        "chars": 163620,
+        "tokens": 151273,
+        "rows": 4246,
+        "nll_per_char": 6.053751142991666,
+        "bits_per_char": 8.73371675276997
+      }
+    }
+  },
+  "pretrain": {
+    "valid": {
+      "all": {
+        "chars": 175128,
+        "tokens": 162026,
+        "rows": 4527,
+        "nll_per_char": 4.986982539748815,
+        "bits_per_char": 7.1946949790954635
+      },
+      "known": {
+        "chars": 165832,
+        "tokens": 153059,
+        "rows": 4311,
+        "nll_per_char": 4.963173556922457,
+        "bits_per_char": 7.160345877643266
+      }
+    },
+    "test": {
+      "all": {
+        "chars": 172940,
+        "tokens": 160326,
+        "rows": 4472,
+        "nll_per_char": 5.005502919399684,
+        "bits_per_char": 7.2214142389731535
+      },
+      "known": {
+        "chars": 163620,
+        "tokens": 151273,
+        "rows": 4246,
+        "nll_per_char": 4.979635909541781,
+        "bits_per_char": 7.18409603212853
+      }
+    },
+    "no_title": {
+      "all": {
+        "chars": 172940,
+        "tokens": 160326,
+        "rows": 4472,
+        "nll_per_char": 5.1203622810272895,
+        "bits_per_char": 7.387121270392972
+      },
+      "known": {
+        "chars": 163620,
+        "tokens": 151273,
+        "rows": 4246,
+        "nll_per_char": 5.094954728678028,
+        "bits_per_char": 7.350465920617565
+      }
+    }
+  },
+  "finetune": {
+    "valid": {
+      "all": {
+        "chars": 175128,
+        "tokens": 162026,
+        "rows": 4527,
+        "nll_per_char": 4.379103595410741,
+        "bits_per_char": 6.317711040638105
+      },
+      "known": {
+        "chars": 165832,
+        "tokens": 153059,
+        "rows": 4311,
+        "nll_per_char": 4.352661308650371,
+        "bits_per_char": 6.279562884659157
+      }
+    },
+    "test": {
+      "all": {
+        "chars": 172940,
+        "tokens": 160326,
+        "rows": 4472,
+        "nll_per_char": 4.3957358672961595,
+        "bits_per_char": 6.341706336805916
+      },
+      "known": {
+        "chars": 163620,
+        "tokens": 151273,
+        "rows": 4246,
+        "nll_per_char": 4.368761929823387,
+        "bits_per_char": 6.302791170980699
+      }
+    },
+    "no_title": {
+      "all": {
+        "chars": 172940,
+        "tokens": 160326,
+        "rows": 4472,
+        "nll_per_char": 4.501856652289936,
+        "bits_per_char": 6.494806267051681
+      },
+      "known": {
+        "chars": 163620,
+        "tokens": 151273,
+        "rows": 4246,
+        "nll_per_char": 4.474142801713541,
+        "bits_per_char": 6.454823632261179
+      }
+    }
+  },
+  "reloaded_for_generation": true
+}

@@ -84,8 +84,13 @@ class VerseModel(nn.Module):
         ]
         self.register_buffer("coords", torch.tensor(coords, dtype=torch.long), persistent=False)
 
-    def forward(self, tokens, *, last=False, cache=None):
+    def forward(self, tokens, *, last=False, cache=None, plain=False):
         n = tokens.size(1)
+        if plain:
+            if cache is not None or last or not 0 < n <= START + MAX_BODY:
+                raise ValueError("Plain LM expects a full uncached text window")
+            x = self.drop(self.embed(tokens) + self.positions.weight[:n])
+            return F.linear(self.norm(self.blocks(x)), self.embed.weight)
         if not START < n <= START + MAX_BODY:
             raise ValueError("Expected a complete prefix followed by at most 55 characters")
         if cache is not None and (self.training or not last or torch.is_grad_enabled()):

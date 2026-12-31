@@ -12,16 +12,17 @@ from .sizes import SIZES, available, model_path
 
 ROOT = Path(__file__).resolve().parent
 RELEASE = "https://github.com/YuuPhonium/Verseboat/releases/download/v1.0.0/"
+TRANSFER_RELEASE = "https://github.com/YuuPhonium/Verseboat/releases/download/v1.1.0/"
 
 
-def download(target, size="base"):
-    name = model_path(size).name
+def download(target, size="base", *, transfer=False):
+    name = model_path(size, transfer=transfer).name
+    release = TRANSFER_RELEASE if transfer else RELEASE
+    manifest = "transfer.sha256" if transfer else "weights.sha256"
     checksums = {
         filename: sha
         for sha, filename in (
-            line.split()
-            for line in (ROOT / "weights.sha256").read_text().splitlines()
-            if line.strip()
+            line.split() for line in (ROOT / manifest).read_text().splitlines() if line.strip()
         )
     }
     if name not in checksums:
@@ -41,7 +42,7 @@ def download(target, size="base"):
     with tempfile.TemporaryDirectory(dir=target.parent) as tmp:
         local = Path(tmp) / "weights.npz"
         with (
-            urllib.request.urlopen(RELEASE + name, timeout=120) as src,
+            urllib.request.urlopen(release + name, timeout=120) as src,
             local.open("wb") as dest,
         ):
             while chunk := src.read(1 << 20):
@@ -56,10 +57,14 @@ def download(target, size="base"):
 def main():
     cli = argparse.ArgumentParser(prog="verseboat", description="诗舟 · Verseboat")
     cmd = cli.add_subparsers(dest="action", required=True)
-    cmd.add_parser("list", help="show all model sizes and their local availability")
-    fetch = cmd.add_parser("download", help="download and verify v1 weights")
+    listing = cmd.add_parser("list", help="show all model sizes and their local availability")
+    fetch = cmd.add_parser("download", help="download and verify weights")
     poem = cmd.add_parser("write", help="write a poem locally")
     server = cmd.add_parser("serve", help="start the local writing desk")
+    for p in (listing, fetch, poem, server):
+        p.add_argument(
+            "--transfer", action="store_true", help="use classical pretraining + verse fine-tuning"
+        )
     for p in (fetch, poem, server):
         p.add_argument("--model", type=Path, help="custom model file or download destination")
         p.add_argument("--size", choices=list(SIZES) + (["all"] if p is fetch else []))
@@ -82,27 +87,30 @@ def main():
     server.add_argument("--port", type=int, default=8719)
     args = cli.parse_args()
     try:
-        paths = available()
+        transfer = args.transfer
+        paths = available(transfer=transfer)
         if args.action == "list":
             print(f"{'Size':7} {'Parameters':>12}   {'Shape':>11}   {'Local':>5}   File")
             for name, preset in SIZES.items():
                 shape = f"{preset.layers} x {preset.dim}"
                 found = "yes" if name in paths else "-"
                 print(
-                    f"{name:7} {preset.parameters:12,}   {shape:>11}   {found:>5}   {model_path(name)}"
+                    f"{name:7} {preset.parameters:12,}   {shape:>11}   {found:>5}   "
+                    f"{model_path(name, transfer=transfer)}"
                 )
             return
+        default = "large" if transfer else "base"
         size = args.size or (
-            "base" if args.action == "download" or "base" in paths else next(iter(paths), "base")
+            default if args.action == "download" or default in paths else next(iter(paths), default)
         )
         if args.action == "download":
             if size == "all":
                 if args.model:
                     cli.error("--model cannot be combined with --size all")
                 for key in SIZES:
-                    download(model_path(key), key)
+                    download(model_path(key, transfer=transfer), key, transfer=transfer)
             else:
-                download(args.model or model_path(size), size)
+                download(args.model or model_path(size, transfer=transfer), size, transfer=transfer)
             return
         if args.model and args.size:
             cli.error("Use either --model or --size")
@@ -110,7 +118,8 @@ def main():
             size, paths = "custom", {"custom": args.model}
         if size not in paths or not paths[size].is_file():
             cli.error(
-                f"No model found. Run 'python -m verseboat download --size {size}' or pass --model."
+                f"No model found. Run 'python -m verseboat download "
+                f"{'--transfer ' if transfer else ''}--size {size}' or pass --model."
             )
         import torch
 

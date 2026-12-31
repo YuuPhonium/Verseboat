@@ -1,0 +1,25 @@
+[
+  {
+    "epoch": 1,
+    "tokens": 22551007,
+    "train_nll_per_token": 5.325139188115978,
+    "valid": {
+      "all": {
+        "chars": 206872,
+        "tokens": 190758,
+        "rows": 3176,
+        "nll_per_char": 4.744607898935355,
+        "bits_per_char": 6.845022286756641
+      },
+      "known": {
+        "chars": 206872,
+        "tokens": 190758,
+        "rows": 3176,
+        "nll_per_char": 4.744607898935355,
+        "bits_per_char": 6.845022286756641
+      }
+    },
+    "best_bpc": 6.845022286756641,
+    "seconds": 1120.4814270287752
+  }
+]

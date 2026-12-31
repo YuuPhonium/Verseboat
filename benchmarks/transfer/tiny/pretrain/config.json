@@ -1,0 +1,22 @@
+{
+  "stage": "pretrain",
+  "config": {
+    "vocab_size": 6144,
+    "dim": 192,
+    "heads": 3,
+    "layers": 4,
+    "dropout": 0.12
+  },
+  "parameters": 2970816,
+  "world_size": 2,
+  "accelerator": "NVIDIA A800-SXM4-80GB",
+  "torch": "2.14.1+cu130",
+  "batch": 512,
+  "seed": 42,
+  "lr": 0.0012,
+  "epochs": 4,
+  "steps_per_epoch": 712,
+  "patience": 3,
+  "limit": null,
+  "precision": "bf16"
+}

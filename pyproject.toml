@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "verseboat"
-version = "1.0.0"
+version = "1.1.0"
 description = "A small Chinese poetry Transformer and an offline writing desk"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -16,6 +16,7 @@ dependencies = [
 
 [project.optional-dependencies]
 prepare = ["opencc==1.1.9"]
+qwen = ["opencc==1.1.9", "transformers==5.16.1", "tokenizers==0.23.3", "safetensors>=0.6"]
 dev = ["opencc==1.1.9", "pytest>=8", "ruff>=0.9"]
 
 [project.scripts]
@@ -23,14 +24,14 @@ verseboat = "verseboat.__main__:main"
 
 [project.urls]
 Repository = "https://github.com/YuuPhonium/Verseboat"
-Weights = "https://github.com/YuuPhonium/Verseboat/releases/tag/v1.0.0"
+Weights = "https://github.com/YuuPhonium/Verseboat/releases"
 
 [tool.setuptools]
 packages = ["verseboat"]
 include-package-data = false
 
 [tool.setuptools.package-data]
-verseboat = ["static/*", "weights.sha256"]
+verseboat = ["static/*", "weights.sha256", "transfer.sha256"]
 
 [tool.ruff]
 target-version = "py310"

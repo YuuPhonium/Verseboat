@@ -55,19 +55,19 @@ def amp(device):
 
 
 @torch.no_grad()
-def evaluate(model, data, batch_size=128, *, title=True):
+def evaluate(model, data, batch_size=128, *, title=True, plain=False):
     model.eval()
     totals = torch.zeros(2, dtype=torch.float64, device=data.device)
     for batch in data.split(batch_size):
         if not len(batch):
             continue
         x = batch[:, :-1]
-        if not title:
+        if not title and not plain:
             x = x.clone()
             x[:, 1 : 1 + TITLE_LEN] = BLANK
-        target = batch[:, START + 1 :]
+        target = batch[:, 1:] if plain else batch[:, START + 1 :]
         with amp(batch.device):
-            loss = token_loss(model(x), target)
+            loss = token_loss(model(x, plain=plain), target)
         totals[0] += loss
         totals[1] += target.ne(0).sum()
     nll, count = reduce_sum(totals).tolist()
@@ -80,6 +80,20 @@ def read_split(directory, name, device):
     return torch.as_tensor(
         np.load(directory / (name + ".npy"), allow_pickle=False), dtype=torch.long, device=device
     )
+
+
+def initialize(cfg, tokens, device, init=None, plain=False):
+    if init is not None:
+        model, vocab = load_model(init, device)
+        if cfg != model.cfg or tokens != vocab:
+            raise ValueError("Fine-tuning requires the same model configuration and vocabulary")
+    else:
+        model = VerseModel(cfg).to(device)
+    if plain:
+        # Row and column signals have no meaning in prose.
+        model.row.requires_grad_(False)
+        model.col.requires_grad_(False)
+    return model
 
 
 def run(args):
@@ -105,9 +119,8 @@ def run(args):
     steps = len(train) // args.batch
     if steps < 1 or args.epochs < 1:
         raise ValueError("Need at least one full batch and one epoch")
-    model = VerseModel(Config(len(tokens), args.dim, args.heads, args.layers, args.dropout)).to(
-        device
-    )
+    cfg = Config(len(tokens), args.dim, args.heads, args.layers, args.dropout)
+    model = initialize(cfg, tokens, device, args.init, args.pretrain)
     network = (
         DistributedDataParallel(model, device_ids=[gpu] if cuda else None, broadcast_buffers=False)
         if world > 1
@@ -116,7 +129,7 @@ def run(args):
     torch.manual_seed(args.seed + rank)
     groups = [
         {
-            "params": [p for p in model.parameters() if (p.ndim >= 2) == decay],
+            "params": [p for p in model.parameters() if p.requires_grad and (p.ndim >= 2) == decay],
             "weight_decay": 0.08 if decay else 0.0,
         }
         for decay in (True, False)
@@ -124,6 +137,7 @@ def run(args):
     opt = torch.optim.AdamW(groups, lr=args.lr, betas=(0.9, 0.95), fused=cuda)
     params = sum(p.numel() for p in model.parameters())
     meta = {
+        "stage": "pretrain" if args.pretrain else ("finetune" if args.init else "scratch"),
         "config": asdict(model.cfg),
         "parameters": params,
         "world_size": world,
@@ -159,13 +173,17 @@ def run(args):
             lr = args.lr * min(1.0, step / warmup) * (0.55 + 0.45 * math.cos(math.pi * progress))
             for group in opt.param_groups:
                 group["lr"] = lr
-            batch = conditions(train.index_select(0, idx[i]))
-            target = batch[:, START + 1 :]
+            batch = train.index_select(0, idx[i])
+            if args.pretrain:
+                target = batch[:, 1:]
+            else:
+                batch = conditions(batch)
+                target = batch[:, START + 1 :]
             opt.zero_grad(set_to_none=True)
             count = target.ne(0).sum()
             global_count = reduce_sum(count.clone())
             with amp(device):
-                loss = token_loss(network(batch[:, :-1]), target)
+                loss = token_loss(network(batch[:, :-1], plain=args.pretrain), target)
             (loss * (world / global_count)).backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
             opt.step()
@@ -178,7 +196,7 @@ def run(args):
                     flush=True,
                 )
         train_sum, chars = reduce_sum(totals).tolist()
-        metrics = evaluate(model, valid)
+        metrics = evaluate(model, valid, plain=args.pretrain)
         value = metrics["nll"]
         if not math.isfinite(value):
             raise FloatingPointError("Validation loss is not finite")
@@ -189,6 +207,7 @@ def run(args):
         if not rank:
             summary = {
                 "epoch": epoch,
+                "train_chars": int(chars),
                 "train_nll": train_sum / chars,
                 "valid_nll": value,
                 "valid_ppl": metrics["ppl"],
@@ -203,7 +222,14 @@ def run(args):
             break
     if world > 1:
         dist.barrier()
-    if not args.limit:
+    if args.pretrain and not rank:
+        report = {
+            "best_epoch": best_epoch,
+            "valid_ppl": math.exp(best),
+            "seconds": time.monotonic() - started,
+        }
+        (args.out / "metrics.json").write_text(json.dumps(report, indent=2))
+    if not args.limit and not args.pretrain:
         trained, _ = load_model(args.out / "best.npz", device)
         test = read_split(args.data, "test", device)[rank::world]
         report = {
@@ -221,7 +247,12 @@ def run(args):
 
 def main():
     p = argparse.ArgumentParser(description="Train Verseboat on prepared arrays")
-    p.add_argument("--data", type=Path, default=Path("data/verse"))
+    p.add_argument("--data", type=Path)
+    stage = p.add_mutually_exclusive_group()
+    stage.add_argument(
+        "--pretrain", action="store_true", help="learn the next character in plain text"
+    )
+    stage.add_argument("--init", type=Path, help="start verse training with a pretrained NPZ")
     p.add_argument("--size", choices=SIZES, default="base")
     p.add_argument("--out", type=Path)
     p.add_argument("--dim", type=int)
@@ -236,12 +267,17 @@ def main():
     p.add_argument("--device", choices=["auto", "cpu"], default="auto")
     p.add_argument("--seed", type=int, default=42)
     args = p.parse_args()
+    if args.data is None:
+        args.data = Path("data/classics" if args.pretrain else "data/verse")
     preset = SIZES[args.size]
     for key in ("dim", "layers", "heads", "lr"):
         if getattr(args, key) is None:
             setattr(args, key, getattr(preset, key))
     if args.out is None:
-        args.out = Path("runs") / args.size
+        phase = "pretrain" if args.pretrain else ("finetune" if args.init else "")
+        args.out = Path("runs") / phase / args.size
+    if args.init is not None and args.init.resolve() == (args.out / "best.npz").resolve():
+        p.error("Choose an output separate from the initialization checkpoint")
     run(args)
 
 

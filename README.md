@@ -6,6 +6,12 @@
 
 给一个诗题，选几个意象，让一艘小船从唐宋诗里驶来。
 
+**[经史入诗 · 迁移学习实验](docs/transfer.md)**　[下载新权重](https://github.com/YuuPhonium/Verseboat/releases/tag/v1.1.0)　·　[离线对读报告](https://github.com/YuuPhonium/Verseboat/releases/download/v1.1.0/verseboat-transfer.html)
+
+<!-- TRANSFER_CN -->
+新增 2,440.94 万字古汉语训练文本，六档先预训练再微调。按验证集选出的 **259.4M** 在 4,472 首测试诗上的字符困惑度为 **73.24**，同档旧版为 82.99。预训练收益随规模而变，Tiny 这档反而从 95.87 升至 104.22。另有两组从零训练对照，以及 Qwen3.5-0.8B-Base 的文字模型继续训练实验。
+<!-- END TRANSFER_CN -->
+
 诗舟是一组用 PyTorch 从零训练的中文 Transformer，**从 297 万到 2.59 亿参数**。它能写五言、七言，四句或八句，也能按你指定的字藏头、嵌词。默认模型约 25 MiB，普通 CPU 即可离线生成，浏览器里可以把诗保存为竖排 PNG。
 
 ![诗舟本地写诗界面，左侧选择诗题与诗形，右侧是模型生成的《江南春雨》](docs/desk.jpg)
@@ -35,6 +41,14 @@ python -m verseboat serve --size tiny
 ```
 
 ## 同一个题目，六种规模
+
+下面保留第一版从零训练的基线。要使用先读古文的版本，请在下载和使用时都加上 `--transfer`。两组权重可以同时留在本机。
+
+```bash
+python -m verseboat download --transfer --size large
+python -m verseboat write --transfer --size large --title 宇治川 --keywords "晚风 流水" --seed 42
+python -m verseboat serve --transfer
+```
 
 **日常写诗建议从 Base 开始。** 在这次实验中，13M 的验证困惑度最低（78.74），测试困惑度为 79.68。Tiny 只需 5.8 MiB 权重，适合优先考虑响应速度的设备。参数量最大的 Max 在第 5 轮达到最佳验证表现，之后训练损失仍在下降，验证困惑度却从 81.08 升至 161.86。现有数据量和训练配置下，更大的模型更早出现了过拟合。
 
@@ -123,6 +137,12 @@ Base 在两张 A800 80GB 上训练 20 轮，按验证集选择第 16 轮。发�
 ---
 
 ## English
+
+**[Classical pretraining experiment](docs/transfer.md#english)** · [New weights](https://github.com/YuuPhonium/Verseboat/releases/tag/v1.1.0) · [Interactive report](https://github.com/YuuPhonium/Verseboat/releases/download/v1.1.0/verseboat-transfer.html)
+
+<!-- TRANSFER_EN -->
+The transfer series pretrains all six sizes on 24.41 million additional classical Chinese characters, then fine-tunes on poetry. The validation-selected **259.4M** has a test character perplexity of **73.24**, compared with 82.99 for the same size trained on poetry alone. Tiny regressed. Use `python -m verseboat download --transfer --size large` and `python -m verseboat serve --transfer` for the 53.6M checkpoint. See the report for two schedule-matched controls and an independent Qwen3.5-0.8B-Base experiment.
+<!-- END TRANSFER_EN -->
 
 [↑ 简体中文](#诗舟-verseboat) · [Release](https://github.com/YuuPhonium/Verseboat/releases/tag/v1.0.0) · [Model and training notes](docs/training.md)
 

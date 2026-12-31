@@ -27,8 +27,8 @@ CASES = [
 ]
 
 
-def compare(name, train, vocab):
-    path = model_path(name)
+def compare(name, train, vocab, *, transfer=False):
+    path = model_path(name, transfer=transfer)
     model, tokens = load_model(path)
     spec = SIZES[name]
     if tokens != vocab or sum(p.numel() for p in model.parameters()) != spec.parameters:
@@ -79,16 +79,19 @@ def compare(name, train, vocab):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--size", choices=["all", *SIZES], default="all")
+    parser.add_argument("--transfer", action="store_true")
     parser.add_argument("--data", type=Path, default=Path("data/verse"))
-    parser.add_argument("--out", type=Path, default=Path("runs/comparison"))
+    parser.add_argument("--out", type=Path)
     parser.add_argument("--threads", type=int, default=4)
     args = parser.parse_args()
+    if args.out is None:
+        args.out = Path("runs/transfer-comparison" if args.transfer else "runs/comparison")
     torch.set_num_threads(args.threads)
     args.out.mkdir(exist_ok=True, parents=True)
     train = np.load(args.data / "train.npy", allow_pickle=False, mmap_mode="r")[:, START + 1 :]
     tokens = json.loads((args.data / "vocab.json").read_text(encoding="utf8"))
     for name in SIZES if args.size == "all" else [args.size]:
-        report = compare(name, train, tokens)
+        report = compare(name, train, tokens, transfer=args.transfer)
         (args.out / f"{name}.json").write_text(
             json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf8"
         )

@@ -1,0 +1,48 @@
+[
+  {
+    "epoch": 1,
+    "tokens": 7845064,
+    "train_nll_per_token": 4.858709478956987,
+    "valid": {
+      "all": {
+        "chars": 175128,
+        "tokens": 162026,
+        "rows": 4527,
+        "nll_per_char": 4.446688043614313,
+        "bits_per_char": 6.415214788902616
+      },
+      "known": {
+        "chars": 165832,
+        "tokens": 153059,
+        "rows": 4311,
+        "nll_per_char": 4.420214272953217,
+        "bits_per_char": 6.3770212112562215
+      }
+    },
+    "best_bpc": 6.415214788902616,
+    "seconds": 417.77229644730687
+  },
+  {
+    "epoch": 2,
+    "tokens": 7845396,
+    "train_nll_per_token": 4.497493951065177,
+    "valid": {
+      "all": {
+        "chars": 175128,
+        "tokens": 162026,
+        "rows": 4527,
+        "nll_per_char": 4.379017820572179,
+        "bits_per_char": 6.3175872937038795
+      },
+      "known": {
+        "chars": 165832,
+        "tokens": 153059,
+        "rows": 4311,
+        "nll_per_char": 4.352570968700436,
+        "bits_per_char": 6.279432551661391
+      }
+    },
+    "best_bpc": 6.3175872937038795,
+    "seconds": 835.0121597200632
+  }
+]

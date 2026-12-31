@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="442" viewBox="0 0 960 442" role="img">
+<title>Character perplexity on 4,472 held-out poems, lower is better</title>
+<rect width="960" height="442" rx="20" fill="#f9f7ef"/>
+<g font-family="system-ui,sans-serif" fill="#1c403d">
+<text font-size="25" font-weight="600" x="46" y="48">Character perplexity</text>
+<text font-size="15" fill="#4f6561" x="46" y="74">Test · 4,472 poems · lower is better</text>
+<path d="M78 340.0H909" stroke="#dfdfd5"/><text x="59" y="345.0" text-anchor="end" font-size="14">70</text>
+<path d="M78 310.8H909" stroke="#dfdfd5"/><text x="59" y="315.8" text-anchor="end" font-size="14">75</text>
+<path d="M78 281.5H909" stroke="#dfdfd5"/><text x="59" y="286.5" text-anchor="end" font-size="14">80</text>
+<path d="M78 252.2H909" stroke="#dfdfd5"/><text x="59" y="257.2" text-anchor="end" font-size="14">85</text>
+<path d="M78 223.0H909" stroke="#dfdfd5"/><text x="59" y="228.0" text-anchor="end" font-size="14">90</text>
+<path d="M78 193.8H909" stroke="#dfdfd5"/><text x="59" y="198.8" text-anchor="end" font-size="14">95</text>
+<path d="M78 164.5H909" stroke="#dfdfd5"/><text x="59" y="169.5" text-anchor="end" font-size="14">100</text>
+<path d="M78 135.2H909" stroke="#dfdfd5"/><text x="59" y="140.2" text-anchor="end" font-size="14">105</text>
+<path d="M78 106.0H909" stroke="#dfdfd5"/><text x="59" y="111.0" text-anchor="end" font-size="14">110</text>
+<g transform="translate(522,54)"><rect x="-5" y="-5" width="10" height="10" fill="#ad5633"/><text x="15" y="6" font-size="18">Verse only</text></g>
+<polyline points="116,188.64 264,283.39 412,270.16 560,266.93 708,268.69 856,264.03" fill="none" stroke="#ad5633" stroke-width="3" stroke-dasharray="7 5"/>
+<g transform="translate(116,188.64)"><rect x="-5" y="-5" width="10" height="10" fill="#ad5633"/><text text-anchor="middle" x="0" y="25" fill="#ad5633" font-size="16" stroke="#f9f7ef" stroke-width="4" paint-order="stroke" font-weight="600">95.87</text></g>
+<g transform="translate(264,283.39)"><rect x="-5" y="-5" width="10" height="10" fill="#ad5633"/><text text-anchor="middle" x="17" y="-13" fill="#ad5633" font-size="16" stroke="#f9f7ef" stroke-width="4" paint-order="stroke" font-weight="600">79.68</text></g>
+<g transform="translate(412,270.16)"><rect x="-5" y="-5" width="10" height="10" fill="#ad5633"/><text text-anchor="middle" x="0" y="-13" fill="#ad5633" font-size="16" stroke="#f9f7ef" stroke-width="4" paint-order="stroke" font-weight="600">81.94</text></g>
+<g transform="translate(560,266.93)"><rect x="-5" y="-5" width="10" height="10" fill="#ad5633"/><text text-anchor="middle" x="0" y="-13" fill="#ad5633" font-size="16" stroke="#f9f7ef" stroke-width="4" paint-order="stroke" font-weight="600">82.49</text></g>
+<g transform="translate(708,268.69)"><rect x="-5" y="-5" width="10" height="10" fill="#ad5633"/><text text-anchor="middle" x="0" y="-13" fill="#ad5633" font-size="16" stroke="#f9f7ef" stroke-width="4" paint-order="stroke" font-weight="600">82.19</text></g>
+<g transform="translate(856,264.03)"><rect x="-5" y="-5" width="10" height="10" fill="#ad5633"/><text text-anchor="middle" x="0" y="-13" fill="#ad5633" font-size="16" stroke="#f9f7ef" stroke-width="4" paint-order="stroke" font-weight="600">82.99</text></g>
+<g transform="translate(711,54)"><circle r="5" fill="#057965"/><text x="15" y="6" font-size="18">Classics + verse</text></g>
+<polyline points="116,139.84 264,283.95 412,307.33 560,312.81 708,317.94 856,321.04" fill="none" stroke="#057965" stroke-width="3" />
+<g transform="translate(116,139.84)"><circle r="5" fill="#057965"/><text text-anchor="middle" x="0" y="-13" fill="#057965" font-size="16" stroke="#f9f7ef" stroke-width="4" paint-order="stroke" font-weight="600">104.22</text></g>
+<g transform="translate(264,283.95)"><circle r="5" fill="#057965"/><text text-anchor="middle" x="0" y="25" fill="#057965" font-size="16" stroke="#f9f7ef" stroke-width="4" paint-order="stroke" font-weight="600">79.58</text></g>
+<g transform="translate(412,307.33)"><circle r="5" fill="#057965"/><text text-anchor="middle" x="0" y="25" fill="#057965" font-size="16" stroke="#f9f7ef" stroke-width="4" paint-order="stroke" font-weight="600">75.58</text></g>
+<g transform="translate(560,312.81)"><circle r="5" fill="#057965"/><text text-anchor="middle" x="0" y="25" fill="#057965" font-size="16" stroke="#f9f7ef" stroke-width="4" paint-order="stroke" font-weight="600">74.65</text></g>
+<g transform="translate(708,317.94)"><circle r="5" fill="#057965"/><text text-anchor="middle" x="0" y="25" fill="#057965" font-size="16" stroke="#f9f7ef" stroke-width="4" paint-order="stroke" font-weight="600">73.77</text></g>
+<g transform="translate(856,321.04)"><circle r="5" fill="#057965"/><text text-anchor="middle" x="0" y="25" fill="#057965" font-size="16" stroke="#f9f7ef" stroke-width="4" paint-order="stroke" font-weight="600">73.24</text></g>
+<text text-anchor="middle" x="116" y="385" font-size="17" font-weight="600">3M</text>
+<text text-anchor="middle" x="264" y="385" font-size="17" font-weight="600">13M</text>
+<text text-anchor="middle" x="412" y="385" font-size="17" font-weight="600">53.6M</text>
+<text text-anchor="middle" x="560" y="385" font-size="17" font-weight="600">89.8M</text>
+<text text-anchor="middle" x="708" y="385" font-size="17" font-weight="600">161.6M</text>
+<text text-anchor="middle" x="856" y="385" font-size="17" font-weight="600">259.4M</text>
+<text text-anchor="middle" x="480" y="420" font-size="15" fill="#4f6561">Parameters · categorical scale</text></g></svg>
