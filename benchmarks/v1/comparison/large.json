@@ -1,0 +1,280 @@
+{
+  "name": "large",
+  "params": 53581440,
+  "file_bytes": 107310126,
+  "sha256": "3ebc4945796f7332ebc0fda69f0ee38343ec4fa31eb665ade3ced7bbfd76b740",
+  "torch": "2.8.0+cpu",
+  "threads": 4,
+  "median_7x4_ms": 956.4,
+  "examples": [
+    {
+      "request": {
+        "title": "江南春雨",
+        "keywords": "烟雨 归舟",
+        "width": 7,
+        "lines": 4,
+        "acrostic": "",
+        "temperature": 0.82,
+        "top_p": 0.92,
+        "top_k": 80,
+        "seed": 89,
+        "candidates": 12,
+        "rhyme": true,
+        "weave": false
+      },
+      "poem": {
+        "title": "江南春雨",
+        "lines": [
+          "烟雨蒙蒙护晓寒，",
+          "归舟无限落花间。",
+          "溪山好处留人住，",
+          "只有春禽唤我闲。"
+        ],
+        "hits": [
+          "烟雨",
+          "归舟"
+        ],
+        "rhyme_chars": "间闲",
+        "seed": 89
+      },
+      "ms": 802.5,
+      "exact_train_match": false
+    },
+    {
+      "request": {
+        "title": "春江花月",
+        "keywords": "",
+        "width": 7,
+        "lines": 4,
+        "acrostic": "春江花月",
+        "temperature": 0.82,
+        "top_p": 0.92,
+        "top_k": 80,
+        "seed": 123,
+        "candidates": 12,
+        "rhyme": true,
+        "weave": false
+      },
+      "poem": {
+        "title": "春江花月",
+        "lines": [
+          "春风吹落海棠花，",
+          "江上人间物物华。",
+          "花底飞来何处去，",
+          "月明惟有杜鹃家。"
+        ],
+        "hits": [],
+        "rhyme_chars": "华家",
+        "seed": 123
+      },
+      "ms": 965.9,
+      "exact_train_match": false
+    },
+    {
+      "request": {
+        "title": "宇治川",
+        "keywords": "晚风 流水",
+        "width": 7,
+        "lines": 4,
+        "acrostic": "",
+        "temperature": 0.82,
+        "top_p": 0.92,
+        "top_k": 80,
+        "seed": 42,
+        "candidates": 12,
+        "rhyme": true,
+        "weave": false
+      },
+      "poem": {
+        "title": "宇治川",
+        "lines": [
+          "晚风吹动碧琅玕，",
+          "流水淙潺漱玉寒。",
+          "我欲骑鲸游汗漫，",
+          "梦魂应在武陵山。"
+        ],
+        "hits": [
+          "晚风",
+          "流水"
+        ],
+        "rhyme_chars": "寒山",
+        "seed": 42
+      },
+      "ms": 946.9,
+      "exact_train_match": false
+    },
+    {
+      "request": {
+        "title": "夜泊",
+        "keywords": "孤舟 明月",
+        "width": 7,
+        "lines": 4,
+        "acrostic": "",
+        "temperature": 0.82,
+        "top_p": 0.92,
+        "top_k": 80,
+        "seed": 123,
+        "candidates": 12,
+        "rhyme": true,
+        "weave": true
+      },
+      "poem": {
+        "title": "夜泊",
+        "lines": [
+          "孤游孤舟夜泊迟，",
+          "江南明月照东篱。",
+          "一声吹落芦花外，",
+          "惊起渔家晓鼓时。"
+        ],
+        "hits": [
+          "孤舟",
+          "明月"
+        ],
+        "rhyme_chars": "篱时",
+        "seed": 123
+      },
+      "ms": 975.3,
+      "exact_train_match": false
+    },
+    {
+      "request": {
+        "title": "山行",
+        "keywords": "松风 白云",
+        "width": 5,
+        "lines": 4,
+        "acrostic": "",
+        "temperature": 0.82,
+        "top_p": 0.92,
+        "top_k": 80,
+        "seed": 42,
+        "candidates": 12,
+        "rhyme": true,
+        "weave": false
+      },
+      "poem": {
+        "title": "山行",
+        "lines": [
+          "松风吹不尽，",
+          "山雨白云晴。",
+          "一片幽人意，",
+          "清和啼鸟声。"
+        ],
+        "hits": [
+          "松风",
+          "白云"
+        ],
+        "rhyme_chars": "晴声",
+        "seed": 42
+      },
+      "ms": 807.4,
+      "exact_train_match": false
+    },
+    {
+      "request": {
+        "title": "秋江晚渡",
+        "keywords": "孤舟 明月",
+        "width": 5,
+        "lines": 4,
+        "acrostic": "",
+        "temperature": 0.82,
+        "top_p": 0.92,
+        "top_k": 80,
+        "seed": 42,
+        "candidates": 12,
+        "rhyme": true,
+        "weave": false
+      },
+      "poem": {
+        "title": "秋江晚渡",
+        "lines": [
+          "孤舟何处去，",
+          "明月满江枫。",
+          "一夜芦花起，",
+          "风声万点中。"
+        ],
+        "hits": [
+          "孤舟",
+          "明月"
+        ],
+        "rhyme_chars": "枫中",
+        "seed": 42
+      },
+      "ms": 730.1,
+      "exact_train_match": false
+    },
+    {
+      "request": {
+        "title": "山中听雨",
+        "keywords": "竹林 山窗",
+        "width": 5,
+        "lines": 8,
+        "acrostic": "",
+        "temperature": 0.82,
+        "top_p": 0.92,
+        "top_k": 80,
+        "seed": 17,
+        "candidates": 12,
+        "rhyme": true,
+        "weave": false
+      },
+      "poem": {
+        "title": "山中听雨",
+        "lines": [
+          "竹林久不到，",
+          "山窗幽兴长。",
+          "风动水声急，",
+          "雨来花气凉。",
+          "云烟生暮色，",
+          "草木失新芳。",
+          "远宦仍羁旅，",
+          "天涯多异乡。"
+        ],
+        "hits": [
+          "竹林",
+          "山窗"
+        ],
+        "rhyme_chars": "长凉芳乡",
+        "seed": 17
+      },
+      "ms": 1300.6,
+      "exact_train_match": false
+    },
+    {
+      "request": {
+        "title": "登楼",
+        "keywords": "落日 长江",
+        "width": 7,
+        "lines": 8,
+        "acrostic": "",
+        "temperature": 0.82,
+        "top_p": 0.92,
+        "top_k": 80,
+        "seed": 17,
+        "candidates": 12,
+        "rhyme": true,
+        "weave": false
+      },
+      "poem": {
+        "title": "登楼",
+        "lines": [
+          "落日孤城一望中，",
+          "长江万里泻清风。",
+          "楼台出没身今老，",
+          "歌舞飞鸣酒一中。",
+          "千古兴亡多感慨，",
+          "四时人物尽英雄。",
+          "凭栏不觉添愁思，",
+          "下却斜阳待晚鸿。"
+        ],
+        "hits": [
+          "落日",
+          "长江"
+        ],
+        "rhyme_chars": "风中雄鸿",
+        "seed": 17
+      },
+      "ms": 1861.6,
+      "exact_train_match": false
+    }
+  ]
+}

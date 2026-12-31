@@ -8,6 +8,8 @@ build/
 .venv/
 .env
 runs/
+models/
+*.part
 data/
 *.npz
 *.pt

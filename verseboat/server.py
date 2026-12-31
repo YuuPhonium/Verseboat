@@ -6,6 +6,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 from .generate import Request, compose
+from .model import load_model
+from .sizes import SIZES
 
 STATIC = Path(__file__).parent / "static"
 FILES = {
@@ -39,8 +41,13 @@ def parse_request(obj):
     return req
 
 
-def handler(model, tokens):
+def handler(paths, default, device="cpu"):
     lock = threading.Lock()
+    # Restrict requests to the local files discovered at startup. Keep a
+    # single resident model, even if all six weight files are installed.
+    active = None
+    loaded = None
+    choices = {key: SIZES[key].label if key in SIZES else "自定义" for key in paths}
 
     class Desk(BaseHTTPRequestHandler):
         def send(self, status, data, kind="application/json"):
@@ -69,6 +76,8 @@ def handler(model, tokens):
         def do_GET(self):
             if not self.allowed():
                 return self.send(403, {})
+            if self.path == "/models":
+                return self.send(200, {"default": default, "models": choices})
             resource = FILES.get(self.path.split("?")[0])
             if not resource:
                 return self.send(404, {})
@@ -76,6 +85,7 @@ def handler(model, tokens):
             self.send(200, (STATIC / name).read_bytes(), mime)
 
         def do_POST(self):
+            nonlocal active, loaded
             if not self.allowed():
                 return self.send(403, {})
             if self.path != "/compose":
@@ -86,22 +96,32 @@ def handler(model, tokens):
                 n = int(self.headers.get("Content-Length", "0"))
                 if not 0 < n < 4096:
                     return self.send(413, {})
-                req = parse_request(json.loads(self.rfile.read(n)))
+                obj = json.loads(self.rfile.read(n))
+                size = obj.pop("size", default) if isinstance(obj, dict) else default
+                if not isinstance(size, str) or size not in paths:
+                    raise ValueError("该模型未安装。")
+                req = parse_request(obj)
                 if not lock.acquire(blocking=False):
                     return self.send(429, {"error": "正在写上一首，请稍候。"})
                 try:
-                    result = compose(model, tokens, req)
+                    if active != size or loaded is None:
+                        active, loaded = None, None
+                        loaded = load_model(paths[size], device)
+                        active = size
+                    result = {"size": size, **compose(*loaded, req)}
                 finally:
                     lock.release()
             except (ValueError, UnicodeError) as e:
                 return self.send(400, {"error": str(e)})
+            except (OSError, RuntimeError, KeyError):
+                return self.send(500, {"error": "请检查权重文件与设备可用内存。"})
             self.send(200, result)
 
     return Desk
 
 
-def serve(model, tokens, port):
-    with ThreadingHTTPServer(("127.0.0.1", port), handler(model, tokens)) as http:
+def serve(paths, default, device, port):
+    with ThreadingHTTPServer(("127.0.0.1", port), handler(paths, default, device)) as http:
         print(f"诗舟  http://127.0.0.1:{http.server_port}/", flush=True)
         try:
             http.serve_forever()

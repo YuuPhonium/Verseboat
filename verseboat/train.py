@@ -16,6 +16,7 @@ from torch.nn.parallel import DistributedDataParallel
 
 from .data import BLANK, FORM, KEY_AT, KEY_LEN, START, TITLE_LEN
 from .model import Config, VerseModel, export_model, load_model
+from .sizes import SIZES
 
 
 def conditions(batch):
@@ -221,19 +222,27 @@ def run(args):
 def main():
     p = argparse.ArgumentParser(description="Train Verseboat on prepared arrays")
     p.add_argument("--data", type=Path, default=Path("data/verse"))
-    p.add_argument("--out", type=Path, default=Path("runs/base"))
-    p.add_argument("--dim", type=int, default=384)
-    p.add_argument("--heads", type=int, default=6)
-    p.add_argument("--layers", type=int, default=6)
+    p.add_argument("--size", choices=SIZES, default="base")
+    p.add_argument("--out", type=Path)
+    p.add_argument("--dim", type=int)
+    p.add_argument("--heads", type=int)
+    p.add_argument("--layers", type=int)
     p.add_argument("--dropout", type=float, default=0.12)
     p.add_argument("--epochs", type=int, default=20)
     p.add_argument("--batch", type=int, default=512, help="global batch across all ranks")
-    p.add_argument("--lr", type=float, default=0.0012)
+    p.add_argument("--lr", type=float)
     p.add_argument("--patience", type=int, default=4)
     p.add_argument("--limit", type=int, help="smoke test only, skips test set")
     p.add_argument("--device", choices=["auto", "cpu"], default="auto")
     p.add_argument("--seed", type=int, default=42)
-    run(p.parse_args())
+    args = p.parse_args()
+    preset = SIZES[args.size]
+    for key in ("dim", "layers", "heads", "lr"):
+        if getattr(args, key) is None:
+            setattr(args, key, getattr(preset, key))
+    if args.out is None:
+        args.out = Path("runs") / args.size
+    run(args)
 
 
 if __name__ == "__main__":

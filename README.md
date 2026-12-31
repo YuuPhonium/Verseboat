@@ -2,13 +2,15 @@
 
 # 诗舟 Verseboat
 
-**简体中文** · [English](#english)　｜　[下载模型与数据](https://github.com/YuuPhonium/Verseboat/releases/tag/v1.0.0) · [训练与复现](docs/training.md) · [语料说明](docs/data.md)
+**简体中文** · [English](#english)　｜　[下载模型与数据](https://github.com/YuuPhonium/Verseboat/releases/tag/v1.0.0) · [六档同题诗集](docs/gallery.md) · [训练与复现](docs/training.md) · [语料说明](docs/data.md)
 
 给一个诗题，选几个意象，让一艘小船从唐宋诗里驶来。
 
-诗舟是一个用 PyTorch 从零训练的 **1,302 万参数中文 Transformer**。它能写五言、七言，四句或八句，也能按你指定的字藏头、嵌词。下载约 25 MiB 的权重后，普通 CPU 即可离线生成，浏览器里可以把诗保存为竖排 PNG。
+诗舟是一组用 PyTorch 从零训练的中文 Transformer，**从 297 万到 2.59 亿参数**。它能写五言、七言，四句或八句，也能按你指定的字藏头、嵌词。默认模型约 25 MiB，普通 CPU 即可离线生成，浏览器里可以把诗保存为竖排 PNG。
 
 ![诗舟本地写诗界面，左侧选择诗题与诗形，右侧是模型生成的《江南春雨》](docs/desk.jpg)
+
+想先看看模型写得怎么样？[下载离线诗集](https://github.com/YuuPhonium/Verseboat/releases/download/v1.0.0/verseboat-gallery.html)，用浏览器打开，选两档模型并排读同题作品。诗集展示预生成样例，不需要安装 Python。
 
 ## 快速上手
 
@@ -24,7 +26,27 @@ python -m verseboat serve
 
 打开 [本地写诗页](http://127.0.0.1:8719/)。界面只监听本机，生成时不需要 API 密钥。按 `Ctrl+C` 停止服务。
 
-也可以直接在终端写诗。下面三段均为发布权重的实际输出，未手工改字。
+默认下载 `base`。也可以只下载一档，或将多档模型放在 `models/` 下，在网页右上角切换。切换时只保留当前模型。安装新权重后请重启网页服务。
+
+```bash
+python -m verseboat download --size tiny
+python -m verseboat write --size tiny --title 山行 --width 5
+python -m verseboat serve --size tiny
+```
+
+## 同一个题目，六种规模
+
+**日常写诗建议从 Base 开始。** 在这次实验中，13M 的验证困惑度最低（78.74），测试困惑度为 79.68。Tiny 只需 5.8 MiB 权重，适合优先考虑响应速度的设备。参数量最大的 Max 在第 5 轮达到最佳验证表现，之后训练损失仍在下降，验证困惑度却从 81.08 升至 161.86。现有数据量和训练配置下，更大的模型更早出现了过拟合。
+
+![六档模型在同一测试集上的困惑度、CPU 实测耗时和权重体积](docs/scales.svg)
+
+可选 `tiny`、`base`、`large`、`xl`、`xxl`、`max`。运行 `python -m verseboat list` 查看本机已安装的版本。默认下载单个模型，使用 `python -m verseboat download --size all` 可顺序下载全部。CLI 使用随包校验值检查每份权重。
+
+六个版本共用语料、词表、全局批量和评估口径。更宽的模型降低了峰值学习率，各档独立早停。图中橙色表示验证集最优，CPU 耗时包含 12 路采样及重排，未计入加载。详见[每档训练轮次、完整样例和下载入口](docs/gallery.md)。
+
+## 三种写法
+
+下面三段均为 Base 权重的实际输出，未手工改字。
 
 ### 给一幅风景
 
@@ -67,7 +89,7 @@ python -m verseboat write --title 夜泊 --keywords "孤舟 明月" --weave --se
 
 省略标题和关键词就可以自由生成。建议用简体字。模型不保证符合平水韵、平仄或对仗，也可能复现古诗里的句子，适合写作练习和模型实验。
 
-## 模型学到了什么？
+## 标题对 Base 有多大帮助？
 
 把规范化后相同的标题分到同一集合，正文去重后，训练集有 **212,516** 首，验证集 **4,527** 首，测试集 **4,472** 首。测试时不给从答案提取的关键词，只计算 172,940 个正文字符的损失。
 
@@ -82,7 +104,7 @@ python -m verseboat write --title 夜泊 --keywords "孤舟 明月" --weave --se
 
 ![验证集困惑度从 182.11 下降到第 16 轮的 78.74](docs/curve.svg)
 
-两张 A800 80GB 训练 20 轮，按验证集选择第 16 轮。发布权重在 CPU 上复算得到 79.676。推理开启 KV 缓存后，同机 4 线程、12 路候选、28 步前向计算的耗时中位数从 2.12 秒降至 0.30 秒，不包含加载、采样和网页时间。
+Base 在两张 A800 80GB 上训练 20 轮，按验证集选择第 16 轮。发布权重在 CPU 上复算得到 79.676。推理开启 KV 缓存后，同机 4 线程、12 路候选、28 步前向计算的耗时中位数从 2.12 秒降至 0.30 秒，不包含加载、采样和网页时间。
 
 [训练记录](benchmarks/v1/history.jsonl) · [测试指标](benchmarks/v1/metrics.json) · [CPU 复核](benchmarks/v1/cpu.json) · [解码对照](benchmarks/v1/decode.json) · [7 个可复现实例](benchmarks/v1/samples.json)
 
@@ -104,7 +126,7 @@ python -m verseboat write --title 夜泊 --keywords "孤舟 明月" --weave --se
 
 [↑ 简体中文](#诗舟-verseboat) · [Release](https://github.com/YuuPhonium/Verseboat/releases/tag/v1.0.0) · [Model and training notes](docs/training.md)
 
-Verseboat is a **13M-parameter decoder-only Transformer** trained from scratch on classical Chinese poetry. Generate four or eight lines of five or seven Chinese characters. Use a title and optional imagery, pin a phrase to specific positions, or spell an acrostic down the first column. A local browser interface exports printable poem cards. No cloud API is required.
+Verseboat is a family of **six decoder-only Transformers, from 3M to 259M parameters**, trained from scratch on classical Chinese poetry. Generate four or eight lines of five or seven Chinese characters. Use a title and optional imagery, pin a phrase to specific positions, or spell an acrostic down the first column. A local browser interface exports printable poem cards. No cloud API is required.
 
 ```bash
 git clone https://github.com/YuuPhonium/Verseboat.git
@@ -117,6 +139,8 @@ python -m verseboat serve
 
 Open [the local writing desk](http://127.0.0.1:8719/). The interface is in Chinese. Use `--json` for structured output, `--acrostic 春江花月` to set line initials, and `--weave` to insert two-character terms. The rhyme option uses approximate Mandarin finals. The model does not enforce historical tone patterns or guarantee originality.
 
-The title-grouped split contains 212,516 training, 4,527 validation and 4,472 test poems. We report character-level perplexity over the poem body only, without reference keywords. Holding form fixed, the same checkpoint scored **79.68** with the title and **87.30** without. All measurements, including the CPU recheck, are in [benchmarks/v1](benchmarks/v1).
+Use `--size` with `download`, `write` or `serve` to select `tiny`, `base` (default), `large`, `xl`, `xxl` or `max`. The web interface lets you switch between locally installed models. [Compare the six models](docs/gallery.md) or [download the standalone HTML gallery](https://github.com/YuuPhonium/Verseboat/releases/download/v1.0.0/verseboat-gallery.html) to compare outputs without installing Python.
+
+The title-grouped split contains 212,516 training, 4,527 validation and 4,472 test poems. We report character-level perplexity over the poem body only, without reference keywords. Holding form fixed, the Base checkpoint scored **79.68** with the title and **87.30** without. Base had the lowest validation perplexity among the six runs. Larger variants began overfitting earlier on this corpus. The comparison uses a lower peak learning rate for wider models. All measurements, including the CPU recheck, are in [benchmarks/v1](benchmarks/v1).
 
 The [source collection](https://github.com/chinese-poetry/chinese-poetry) is credited under its [MIT license](docs/chinese-poetry-LICENSE.txt).

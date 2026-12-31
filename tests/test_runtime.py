@@ -13,7 +13,7 @@ from verseboat import server
 
 def test_checked_download(tmp_path, monkeypatch):
     blob = b"mock public checkpoint"
-    (tmp_path / "weights.sha256").write_text(sha256(blob).hexdigest())
+    (tmp_path / "weights.sha256").write_text(sha256(blob).hexdigest() + "  verseboat-v1.npz")
     monkeypatch.setattr(cli, "ROOT", tmp_path)
     target = tmp_path / "models/test.npz"
     monkeypatch.setattr(urllib.request, "urlopen", lambda *args, **kwargs: io.BytesIO(b"broken"))
@@ -30,8 +30,17 @@ def test_checked_download(tmp_path, monkeypatch):
 
 
 def test_local_desk(monkeypatch):
+    loads = []
+
+    def fake_model(path, device):
+        loads.append(path)
+        return (None, None)
+
+    monkeypatch.setattr(server, "load_model", fake_model)
     monkeypatch.setattr(server, "compose", lambda model, vocab, req: {"title": req.title})
-    with ThreadingHTTPServer(("127.0.0.1", 0), server.handler(None, None)) as http:
+    with ThreadingHTTPServer(
+        ("127.0.0.1", 0), server.handler({"base": "a", "tiny": "b"}, "base")
+    ) as http:
         base = f"http://127.0.0.1:{http.server_port}"
         thread = threading.Thread(target=http.serve_forever, daemon=True)
         thread.start()
@@ -46,6 +55,20 @@ def test_local_desk(monkeypatch):
             )
             with urllib.request.urlopen(request, timeout=4) as response:
                 assert json.load(response)["title"] == "春江"
+            with urllib.request.urlopen(base + "/models", timeout=4) as response:
+                assert json.load(response) == {
+                    "default": "base",
+                    "models": {"base": "13M", "tiny": "3M"},
+                }
+            for name in ("tiny", "tiny", "base"):
+                request.data = json.dumps({"title": "春江", "size": name}).encode()
+                with urllib.request.urlopen(request, timeout=4) as response:
+                    assert json.load(response)["size"] == name
+            assert loads == ["a", "b", "a"]
+            request.data = json.dumps({"title": "春江", "size": "../another"}).encode()
+            with pytest.raises(urllib.error.HTTPError) as response:
+                urllib.request.urlopen(request, timeout=4)
+            assert response.value.code == 400
             request.add_header("Origin", "https://example.org")
             with pytest.raises(urllib.error.HTTPError) as response:
                 urllib.request.urlopen(request, timeout=4)

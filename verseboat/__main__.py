@@ -8,15 +8,31 @@ import tempfile
 import urllib.request
 from pathlib import Path
 
+from .sizes import SIZES, available, model_path
+
 ROOT = Path(__file__).resolve().parent
 RELEASE = "https://github.com/YuuPhonium/Verseboat/releases/download/v1.0.0/"
-DEFAULT = Path("models/verseboat-v1.npz")
 
 
-def download(target):
-    expected = (ROOT / "weights.sha256").read_text().split()[0]
+def download(target, size="base"):
+    name = model_path(size).name
+    checksums = {
+        filename: sha
+        for sha, filename in (
+            line.split()
+            for line in (ROOT / "weights.sha256").read_text().splitlines()
+            if line.strip()
+        )
+    }
+    if name not in checksums:
+        raise ValueError(f"No published weights for {size} in this version.")
+    expected = checksums[name]
     if target.exists():
-        if hashlib.sha256(target.read_bytes()).hexdigest() == expected:
+        existing = hashlib.sha256()
+        with target.open("rb") as source:
+            while chunk := source.read(1 << 20):
+                existing.update(chunk)
+        if existing.hexdigest() == expected:
             print(f"Verified {target}")
             return
         raise ValueError("A different file exists. Choose another --model destination.")
@@ -25,7 +41,7 @@ def download(target):
     with tempfile.TemporaryDirectory(dir=target.parent) as tmp:
         local = Path(tmp) / "weights.npz"
         with (
-            urllib.request.urlopen(RELEASE + DEFAULT.name, timeout=90) as src,
+            urllib.request.urlopen(RELEASE + name, timeout=120) as src,
             local.open("wb") as dest,
         ):
             while chunk := src.read(1 << 20):
@@ -40,11 +56,13 @@ def download(target):
 def main():
     cli = argparse.ArgumentParser(prog="verseboat", description="诗舟 · Verseboat")
     cmd = cli.add_subparsers(dest="action", required=True)
+    cmd.add_parser("list", help="show all model sizes and their local availability")
     fetch = cmd.add_parser("download", help="download and verify v1 weights")
     poem = cmd.add_parser("write", help="write a poem locally")
     server = cmd.add_parser("serve", help="start the local writing desk")
     for p in (fetch, poem, server):
-        p.add_argument("--model", type=Path, default=DEFAULT)
+        p.add_argument("--model", type=Path, help="custom model file or download destination")
+        p.add_argument("--size", choices=list(SIZES) + (["all"] if p is fetch else []))
     for p in (poem, server):
         p.add_argument("--device", default="cpu", choices=("cpu", "cuda", "mps"))
         p.add_argument("--threads", type=int, default=min(os.cpu_count() or 1, 4))
@@ -64,28 +82,53 @@ def main():
     server.add_argument("--port", type=int, default=8719)
     args = cli.parse_args()
     try:
-        if args.action == "download":
-            download(args.model)
+        paths = available()
+        if args.action == "list":
+            print(f"{'Size':7} {'Parameters':>12}   {'Shape':>11}   {'Local':>5}   File")
+            for name, preset in SIZES.items():
+                shape = f"{preset.layers} x {preset.dim}"
+                found = "yes" if name in paths else "-"
+                print(
+                    f"{name:7} {preset.parameters:12,}   {shape:>11}   {found:>5}   {model_path(name)}"
+                )
             return
-        if not args.model.is_file():
-            cli.error("No model found. Run 'python -m verseboat download' or pass --model.")
+        size = args.size or (
+            "base" if args.action == "download" or "base" in paths else next(iter(paths), "base")
+        )
+        if args.action == "download":
+            if size == "all":
+                if args.model:
+                    cli.error("--model cannot be combined with --size all")
+                for key in SIZES:
+                    download(model_path(key), key)
+            else:
+                download(args.model or model_path(size), size)
+            return
+        if args.model and args.size:
+            cli.error("Use either --model or --size")
+        if args.model:
+            size, paths = "custom", {"custom": args.model}
+        if size not in paths or not paths[size].is_file():
+            cli.error(
+                f"No model found. Run 'python -m verseboat download --size {size}' or pass --model."
+            )
         import torch
 
         from .model import load_model
 
         torch.set_num_threads(max(1, args.threads))
-        model, tokens = load_model(args.model, args.device)
         if args.action == "serve":
             from .server import serve
 
-            serve(model, tokens, args.port)
+            serve(paths, size, args.device, args.port)
         else:
             from .generate import Request, compose
 
+            model, tokens = load_model(paths[size], args.device)
             opts = {k: v for k, v in vars(args).items() if k in Request.__dataclass_fields__}
             result = compose(model, tokens, Request(**opts, rhyme=not args.no_rhyme))
             if args.json:
-                print(json.dumps(result, ensure_ascii=False))
+                print(json.dumps({"size": size, **result}, ensure_ascii=False))
             else:
                 print("《" + result["title"] + "》")
                 print("\n".join(result["lines"]))

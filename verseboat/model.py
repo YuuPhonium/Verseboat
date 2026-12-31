@@ -117,12 +117,21 @@ def export_model(model, tokens, path):
     temp.replace(path)
 
 
+@torch.no_grad()
 def load_model(path, device="cpu"):
     with np.load(path, allow_pickle=False) as archive:
         meta = json.loads(archive["metadata"].item())
         cfg = Config(**meta["config"])
         if meta["format"] != 1 or len(meta["tokens"]) != cfg.vocab_size:
             raise ValueError("Incompatible model or vocabulary")
-        model = VerseModel(cfg)
-        model.load_state_dict({k: torch.from_numpy(archive[k]) for k in model.state_dict()})
-    return model.eval().to(device), meta["tokens"]
+        model = VerseModel(cfg).to(device)
+        params = model.state_dict()
+        if set(archive.files) != set(params) | {"metadata"}:
+            raise ValueError("Checkpoint keys do not match the architecture")
+        # Loading one array at a time avoids a second full checkpoint in RAM.
+        for name, param in params.items():
+            value = archive[name]
+            if value.shape != tuple(param.shape) or value.dtype != np.float16:
+                raise ValueError(f"Incompatible tensor: {name}")
+            param.copy_(torch.from_numpy(value))
+    return model.eval(), meta["tokens"]

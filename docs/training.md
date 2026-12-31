@@ -25,7 +25,7 @@ python -m pytest -q
 python -m verseboat.train --device cpu --limit 48 --batch 12 --dim 64 --heads 2 --layers 2 --epochs 1 --out runs/smoke
 ```
 
-使用两张 GPU 重现 v1。`--batch` 是所有进程合计的批量。单卡训练用 `python -m verseboat.train` 代替 `torchrun` 启动部分，显存不足时降低批量。改变全局批量会改变每轮更新次数。
+使用两张 GPU 重现 Base。`--batch` 是所有进程合计的批量。单卡训练用 `python -m verseboat.train` 代替 `torchrun` 启动部分，显存不足时降低批量。改变全局批量会改变每轮更新次数。
 
 ```bash
 torchrun --standalone --nproc_per_node=2 -m verseboat.train --epochs 20 --batch 512 --out runs/base
@@ -34,7 +34,42 @@ python -m verseboat write --model runs/base/best.npz --title 江南春雨 --keyw
 
 每次实验使用新的 `--out` 路径。`best.npz` 是验证集最优的 FP16 推理权重，包含词表和模型配置。加载时禁用 pickle，计算时转回 FP32。它不保存优化器状态，不能用于精确断点续训。`config.json`、`history.jsonl` 和 `metrics.json` 分别记录配置、逐轮损失、最终测试和去标题消融。
 
-## 结构
+## 六档模型如何比较
+
+按 `--size` 选择[架构与学习率预设](../verseboat/sizes.py)。下表中每个注意力头的维度均为 64。Tiny 与 Base 的峰值学习率相同，更宽的模型按隐藏维度近似反比调低峰值，降低训练不稳定风险。这个实验比较的是各档训练配置，无法单独归因于参数数量。
+
+| 预设 | 参数量 | 层数 | 隐藏维度 | 头数 | 峰值学习率 |
+|:---|---:|---:|---:|---:|---:|
+| tiny | 2,970,816 | 4 | 192 | 3 | 0.0012 |
+| base | 13,022,592 | 6 | 384 | 6 | 0.0012 |
+| large | 53,581,440 | 10 | 640 | 10 | 0.00072 |
+| xl | 89,764,608 | 12 | 768 | 12 | 0.0006 |
+| xxl | 161,624,960 | 16 | 896 | 14 | 0.000514 |
+| max | 259,441,664 | 20 | 1,024 | 16 | 0.00045 |
+
+所有模型使用相同的数据、条件采样规则、全局批量和种子。每轮结束后比较验证集正文 NLL。连续 4 轮没有严格改善就停止，最多 20 轮。需要全部重跑时，以下 Bash 示例会按顺序复用当前可见的两张卡。
+
+```bash
+set -e
+for size in tiny base large xl xxl max; do
+  torchrun --standalone --nproc_per_node=2 -m verseboat.train --size "$size" --out "runs/$size"
+done
+```
+
+Base 的记录在 [benchmarks/v1](../benchmarks/v1)，其余五档在 [scales](../benchmarks/v1/scales)。单独下载某一档后，用相同提示生成对照样例。
+
+```bash
+python -m verseboat download --size tiny
+python scripts/compare.py --size tiny
+```
+
+要在本地比较六个版本，用 `python -m verseboat download --size all` 下载全部，再运行 `python scripts/compare.py`。默认写入 `runs/comparison/`。要使用新结果重新构建图表时，将选定的结果放在 `benchmarks/v1/comparison/`，运行 `python scripts/scale_report.py` 及 `python scripts/gallery.py`。后两条命令分别生成对照表、[同题诗集](gallery.md) 和可直接双击打开的离线 HTML。
+
+## 读图方法
+
+横向速度对照采用 4 线程 CPU 和默认 12 路候选。每档预热一次，再记录 4 组固定七言四句提示的生成时间中位数，包括采样与重排。模型依次装载，不含装载时间。每个输入只测一次，结果受系统负载影响。它与下方的单项缓存基准测量范围不同。
+
+## Base 结构
 
 ```text
 [诗形] [标题 × 12] [关键词标记] [提示 × 8] [起笔] [正文 × 20 / 28 / 40 / 56]
@@ -64,7 +99,7 @@ python scripts/benchmark_decode.py --out runs/speed.json
 
 在给定正确历史字符的条件下，逐字累加以自然对数计算的负对数似然，除以全部有效正文字数，再取指数得到 PPL。字频基线采用加一平滑，二元基线用 20 个字频分布的伪计数平滑，并用起笔标记作为首字符的上下文。二者都只在训练正文上拟合。
 
-v1 用两张 A800 80GB、PyTorch 2.14.1 和 BF16 混合精度训练。测试集只在按验证集选好模型后使用。标题消融沿用相同权重和诗形，清空标题槽。CPU 使用 PyTorch 2.8.0 复核。精度、硬件、软件版本会导致分数和采样文本略有差异。这里的 PPL 不能与不同语料、词表、损失范围或使用答案关键词的结果直接比较。
+六档都用两张 A800 80GB、PyTorch 2.14.1 和 BF16 混合精度训练。每档都在按验证集选好模型后才评测测试集。标题消融沿用相同权重和诗形，清空标题槽。Base 在 CPU 上使用 PyTorch 2.8.0 复核。精度、硬件、软件版本会导致分数和采样文本略有差异。这里的 PPL 不能与不同语料、词表、损失范围或使用答案关键词的结果直接比较。
 
 缓存对照取测试集中前 12 首七言四句诗，逐步提供相同输入。预热后交替测量 6 轮，记录各模式 28 步模型前向计算的中位耗时，核验逐位置 logits 接近。耗时不含分词、韵脚选择、采样或网页渲染。不同设备的绝对耗时会不同。
 
